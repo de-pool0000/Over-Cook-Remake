@@ -1,11 +1,12 @@
-// Microsoft Visual C++ generated resource script.
+// Microsoft Visual C++ 生成的资源脚本。
+// 这个文件负责窗口图标、版本信息等资源，不是游戏逻辑，你不需要修改。
 //
 #include "resource.h"
 
 #define APSTUDIO_READONLY_SYMBOLS
 /////////////////////////////////////////////////////////////////////////////
 //
-// Generated from the TEXTINCLUDE 2 resource.
+// 由 TEXTINCLUDE 2 资源生成。
 //
 #define APSTUDIO_HIDDEN_SYMBOLS
 #include "windows.h"
@@ -14,7 +15,7 @@
 #undef APSTUDIO_READONLY_SYMBOLS
 
 /////////////////////////////////////////////////////////////////////////////
-// English (U.S.) resources
+// 英文（美国）资源
 
 #if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
 #ifdef _WIN32
@@ -37,16 +38,15 @@ END
 
 /////////////////////////////////////////////////////////////////////////////
 //
-// Icon
+// 图标
 //
 
-// Icon with lowest ID value placed first to ensure application icon
-// remains consistent on all systems.
+// 把 ID 最小的图标放在最前面，确保所有系统上的程序图标保持一致。
 GLFW_ICON           ICON                    "res\\game.ico"
 
 /////////////////////////////////////////////////////////////////////////////
 //
-// Version
+// 版本信息
 //
 
 VS_VERSION_INFO VERSIONINFO

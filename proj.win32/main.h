@@ -1,4 +1,4 @@
-/****************************************************************************
+﻿/****************************************************************************
  Copyright (c) 2017-2018 Xiamen Yaji Software Co., Ltd.
  
  http://www.cocos2d-x.org
@@ -22,16 +22,19 @@
  THE SOFTWARE.
  ****************************************************************************/
 
+// 【文件说明】Windows 入口需要的头文件集合。这是引擎模板自带的，不用改。
+// 【讲解】下面这两行和文件末尾的 #endif 是头文件保护，防止本文件被重复包含。
 #ifndef __MAIN_H__
 #define __MAIN_H__
 
-#define WIN32_LEAN_AND_MEAN             // Exclude rarely-used stuff from Windows headers
+// 【讲解】让 windows.h 只包含常用的部分，减少编译时间，并避免一些名字冲突。
+#define WIN32_LEAN_AND_MEAN             // 从 Windows 头文件中排除较少使用的部分
 
-// Windows Header Files:
+// Windows 系统头文件：
 #include <windows.h>
 #include <tchar.h>
 
-// C RunTime Header Files
+// C 运行时库头文件
 #include "platform/CCStdC.h"
 
 #endif    // __MAIN_H__

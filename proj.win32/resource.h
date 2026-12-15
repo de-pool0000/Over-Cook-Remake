@@ -22,9 +22,12 @@
  THE SOFTWARE.
  ****************************************************************************/
 
+// 这是 Microsoft Visual C++ 生成的资源 ID 头文件，供 game.rc 使用。
+// 它管理窗口图标和版本信息等资源编号，不是游戏逻辑，你不需要修改。
+
 //{{NO_DEPENDENCIES}}
-// Microsoft Visual C++ generated include file.
-// Used by game.RC
+// Microsoft Visual C++ 生成的包含文件。
+// 由 game.rc 使用。
 //
 
 #define IDS_PROJNAME                100
@@ -32,7 +35,7 @@
 
 #define ID_FILE_NEW_WINDOW            32771
 
-// Next default values for new objects
+// 新对象的默认值
 // 
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
