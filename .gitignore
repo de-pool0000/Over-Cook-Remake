@@ -1,0 +1,28 @@
+# Build outputs and IDE caches: never commit these.
+/.vs/
+x64/
+Win32/
+Debug/
+Release/
+build/
+out/
+
+# MSVC intermediates
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.idb
+*.iobj
+*.ipdb
+*.tlog
+*.recipe
+*.log
+*.suo
+*.user
+*.db
+*.cache
+*.tmp
+*.dt.d.json
+*.dt.module.json
+*.dt.module.json.command
