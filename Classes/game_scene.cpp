@@ -24,6 +24,7 @@
 
 #include "game_scene.h"
 #include "role.h"
+#include "ingredient.h"
 
 USING_NS_CC;
 
@@ -111,12 +112,31 @@ bool GameScene::init()
 
     auto role = Role::create();
     role->setGridPosition(2, 2);
+    role->setLocalZOrder(1);
     addChild(role);
     role_ = role;
 
     auto listener = EventListenerKeyboard::create();
     listener->onKeyPressed = CC_CALLBACK_2(GameScene::onKeyPressed, this);
     _eventDispatcher->addEventListenerWithSceneGraphPriority(listener, this);
+
+    auto ingredient1 = Ingredient::create();
+    ingredient1->setType(IngredientType::Tomato);
+    ingredient1->setIngredientPosition(4, 2);
+    addChild(ingredient1);
+    ingredients_.push_back(ingredient1);
+
+    auto ingredient2 = Ingredient::create();
+    ingredient2->setType(IngredientType::Lettuce);
+    ingredient2->setIngredientPosition(6, 4);
+    addChild(ingredient2);
+    ingredients_.push_back(ingredient2);
+
+    auto ingredient3 = Ingredient::create();
+    ingredient3->setType(IngredientType::Bread);
+    ingredient3->setIngredientPosition(8, 2);
+    addChild(ingredient3);
+    ingredients_.push_back(ingredient3);
 
     return true;
 }

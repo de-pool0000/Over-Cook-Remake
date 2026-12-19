@@ -68,12 +68,14 @@ list(APPEND GAME_SOURCE
      Classes/AppDelegate.cpp
      Classes/game_scene.cpp
      Classes/role.cpp
+     Classes/ingredient.cpp
      )
 list(APPEND GAME_HEADER
      Classes/AppDelegate.h
      Classes/game_scene.h
      Classes/grid_config.h
      Classes/role.h
+     Classes/ingredient.h
      )
 
 if(ANDROID)

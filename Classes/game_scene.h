@@ -25,6 +25,7 @@
 #ifndef __GAME_SCENE_H__
 #define __GAME_SCENE_H__
 
+#include <vector>
 #include "cocos2d.h"
 #include "grid_config.h"
 
@@ -38,6 +39,8 @@ class GameMap;
 
 class Role;
 
+class Ingredient;
+
 class GameScene : public cocos2d::Scene
 {
 public:
@@ -49,6 +52,8 @@ private:
     GameMap* gameMap_ = nullptr;
     Role* role_ = nullptr;
     void onKeyPressed(cocos2d::EventKeyboard::KeyCode keyCode, cocos2d::Event* event);
+    std::vector<Ingredient*> ingredients_;
+    //int ingredientsNum_ = 0;
 };
 
 #endif // __GAME_SCENE_H__
