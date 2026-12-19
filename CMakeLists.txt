@@ -1,4 +1,4 @@
-﻿#/****************************************************************************
+#/****************************************************************************
 # Copyright (c) 2013-2014 cocos2d-x.org
 # Copyright (c) 2015-2017 Chukong Technologies Inc.
 #
@@ -67,14 +67,10 @@ endif()
 list(APPEND GAME_SOURCE
      Classes/AppDelegate.cpp
      Classes/game_scene.cpp
-     Classes/ingredient.cpp
-     Classes/role.cpp
      )
 list(APPEND GAME_HEADER
      Classes/AppDelegate.h
      Classes/game_scene.h
-     Classes/ingredient.h
-     Classes/role.h
      )
 
 if(ANDROID)
@@ -145,7 +141,7 @@ endif()
 
 # 链接 Cocos2d-x 引擎库。
 target_link_libraries(${APP_NAME} cocos2d)
-# 把 Classes 目录加入头文件搜索路径，这样 #include "role.h" 才能找到。
+# 把 Classes 目录加入头文件搜索路径。
 target_include_directories(${APP_NAME}
         PRIVATE Classes
         PRIVATE ${COCOS2DX_ROOT_PATH}/cocos/audio/include/
