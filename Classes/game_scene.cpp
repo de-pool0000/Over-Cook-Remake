@@ -23,6 +23,7 @@
  ****************************************************************************/
 
 #include "game_scene.h"
+#include<cassert>
 
 USING_NS_CC;
 
@@ -33,33 +34,35 @@ Scene* GameScene::createScene()
 
 class Cell {
 public:
-    Cell() : xx_(-1.0f), yy_(-1.0f), color_(Black), type_(0), x_(-1), y_(-1) {}
-    Cell(const float& xx, const float& yy, const Color4F& color) :
-        xx_(xx), yy_(yy), color_(color) {
-        type_ = (color_ == White ? -1 : 1);
-        x_ = int(xx_) / CellWeight;
+    Cell() : xx_(-1.0f), yy_(-1.0f), color_(Black), type_(CellType::None), x_(-1), y_(-1) {}
+    Cell(const float& xx, const float& yy, const CellType& type) :
+        xx_(xx), yy_(yy), type_(type) {
+        color_ = (type_ == CellType::Wall ? White : Orange);
+        x_ = int(xx_) / CellWidth;
         y_ = int(yy_) / CellHeight;
     }
+    CellType type() const { return type_; }
     auto cellDraw() {
         auto draw = DrawNode::create();
         draw->drawSolidRect(
             Vec2(xx_, yy_),
-            Vec2(xx_ + CellWeight, yy_ + CellHeight),
+            Vec2(xx_ + CellWidth, yy_ + CellHeight),
             color_
         );
         draw->drawRect(
             Vec2(xx_, yy_),
-            Vec2(xx_ + CellWeight, yy_ + CellHeight),
+            Vec2(xx_ + CellWidth, yy_ + CellHeight),
             Black
         );
         //draw->setPosition(Vec2(float(xx_), float(yy_)));
         return draw;
     }
+    
 private:
     float xx_;
     float yy_;
     Color4F color_;
-    int type_;
+    CellType type_;
     int x_;
     int y_;
 
@@ -69,23 +72,30 @@ class GameMap : public cocos2d::Node {
 public:
     CREATE_FUNC(GameMap);
     GameMap() {
-        for (int i = 0; i < MapWeightCell * MapHeightCell; i++) {
-            int xx = (i % MapWeightCell) * CellWeight;
-            int yy = (i / MapWeightCell) * CellHeight;
-            int x = i % MapWeightCell;
-            int y = i / MapWeightCell;
-            Color4F color = Orange;
-            if (xx == 0 || yy == 0 || xx == (MapWeightCell - 1) * CellWeight || yy == (MapHeightCell - 1) * CellHeight) {
-                color = White;
+        for (int i = 0; i < MapWidthCell * MapHeightCell; i++) {
+            int xx = (i % MapWidthCell) * CellWidth;
+            int yy = (i / MapWidthCell) * CellHeight;
+            int x = i % MapWidthCell;
+            int y = i / MapWidthCell;
+            //Color4F color = Orange;
+            CellType type = CellType::Floor;
+            if (x == 0 || y == 0 || x == MapWidthCell - 1 || y == MapHeightCell - 1) {
+                type = CellType::Wall;
             }
-            gameMap_[x][y] = Cell(float(xx), float(yy), color);
+            gameMap_[x][y] = Cell(float(xx), float(yy), type);
             auto cellDraw = gameMap_[x][y].cellDraw();
             addChild(cellDraw);
         }
+
+    }
+    bool isWalkable(const int& x, const int& y) const {
+        if (x < 0 || y < 0 || x >= MapWidthCell || y >= MapHeightCell)
+            return false;
+        return (gameMap_[x][y].type() == CellType::Floor);
     }
 
 private:
-    Cell gameMap_[MapWeightCell + 1][MapHeightCell + 1];
+    Cell gameMap_[MapWidthCell][MapHeightCell];
 };
 
 bool GameScene::init()
@@ -96,5 +106,16 @@ bool GameScene::init()
     }
     auto gameMap = GameMap::create();
     addChild(gameMap);
+    gameMap_ = gameMap;
+
+    assert(!gameMap_->isWalkable(0, 0));
+    assert(gameMap_->isWalkable(2, 2));
+    assert(gameMap_->isWalkable(10, 6));
+    assert(!gameMap_->isWalkable(11, 6));
+    assert(!gameMap_->isWalkable(-1, 2));
+    assert(!gameMap_->isWalkable(12, 2));
+    assert(!gameMap_->isWalkable(2, -1));
+    assert(!gameMap_->isWalkable(2, 8));
+
     return true;
 }

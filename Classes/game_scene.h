@@ -26,13 +26,17 @@
 #define __GAME_SCENE_H__
 
 #include "cocos2d.h"
-const int MapWeightCell = 12;
+const int MapWidthCell = 12;
 const int MapHeightCell = 8;
-const int CellWeight = 64;
+const int CellWidth = 64;
 const int CellHeight = 64;
 const cocos2d::Color4F White = cocos2d::Color4F(1.0f, 1.0f, 1.0f, 1.0f);
 const cocos2d::Color4F Black = cocos2d::Color4F(0.0f, 0.0f, 0.0f, 1.0f);
 const cocos2d::Color4F Orange = cocos2d::Color4F(1.0f, 0.5f, 0.0f, 1.0f);
+
+enum class CellType {None, Floor, Wall};
+
+class GameMap;
 
 class GameScene : public cocos2d::Scene
 {
@@ -41,6 +45,8 @@ public:
     virtual bool init() override;
 
     CREATE_FUNC(GameScene);
+private:
+    GameMap* gameMap_ = nullptr;
 };
 
 #endif // __GAME_SCENE_H__
