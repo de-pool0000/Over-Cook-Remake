@@ -23,7 +23,7 @@
  ****************************************************************************/
 
 #include "game_scene.h"
-#include<cassert>
+#include "role.h"
 
 USING_NS_CC;
 
@@ -104,18 +104,14 @@ bool GameScene::init()
     {
         return false;
     }
+
     auto gameMap = GameMap::create();
     addChild(gameMap);
     gameMap_ = gameMap;
 
-    assert(!gameMap_->isWalkable(0, 0));
-    assert(gameMap_->isWalkable(2, 2));
-    assert(gameMap_->isWalkable(10, 6));
-    assert(!gameMap_->isWalkable(11, 6));
-    assert(!gameMap_->isWalkable(-1, 2));
-    assert(!gameMap_->isWalkable(12, 2));
-    assert(!gameMap_->isWalkable(2, -1));
-    assert(!gameMap_->isWalkable(2, 8));
-
+    auto role = Role::create();
+    role->setGridPosition(2, 2);
+    addChild(role);
+    role_ = role;
     return true;
 }

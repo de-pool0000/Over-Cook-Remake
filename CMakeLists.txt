@@ -1,4 +1,4 @@
-#/****************************************************************************
+﻿#/****************************************************************************
 # Copyright (c) 2013-2014 cocos2d-x.org
 # Copyright (c) 2015-2017 Chukong Technologies Inc.
 #
@@ -67,10 +67,13 @@ endif()
 list(APPEND GAME_SOURCE
      Classes/AppDelegate.cpp
      Classes/game_scene.cpp
+     Classes/role.cpp
      )
 list(APPEND GAME_HEADER
      Classes/AppDelegate.h
      Classes/game_scene.h
+     Classes/grid_config.h
+     Classes/role.h
      )
 
 if(ANDROID)
