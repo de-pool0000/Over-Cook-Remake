@@ -24,3 +24,7 @@ void Role::setGridPosition(int x, int y) {
 int Role::getGridX() const { return x_; }
 
 int Role::getGridY() const { return y_; }
+
+void Role::moveRole(int x, int y) {
+    setGridPosition(x, y);
+}

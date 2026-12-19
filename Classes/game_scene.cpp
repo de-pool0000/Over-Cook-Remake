@@ -113,5 +113,41 @@ bool GameScene::init()
     role->setGridPosition(2, 2);
     addChild(role);
     role_ = role;
+
+    auto listener = EventListenerKeyboard::create();
+    listener->onKeyPressed = CC_CALLBACK_2(GameScene::onKeyPressed, this);
+    _eventDispatcher->addEventListenerWithSceneGraphPriority(listener, this);
+
     return true;
+}
+
+void GameScene::onKeyPressed(EventKeyboard::KeyCode keyCode, Event* event) {
+    if (keyCode == EventKeyboard::KeyCode::KEY_W) {
+        int x = role_->getGridX();
+        int y = role_->getGridY();
+        if (gameMap_->isWalkable(x, y + 1)) {
+            role_->moveRole(x, y + 1);
+        }
+    }
+    else if (keyCode == EventKeyboard::KeyCode::KEY_A) {
+        int x = role_->getGridX();
+        int y = role_->getGridY();
+        if (gameMap_->isWalkable(x - 1, y)) {
+            role_->moveRole(x - 1, y);
+        }
+    }
+    else if (keyCode == EventKeyboard::KeyCode::KEY_S) {
+        int x = role_->getGridX();
+        int y = role_->getGridY();
+        if (gameMap_->isWalkable(x, y - 1)) {
+            role_->moveRole(x, y - 1);
+        }
+    }
+    else if (keyCode == EventKeyboard::KeyCode::KEY_D) {
+        int x = role_->getGridX();
+        int y = role_->getGridY();
+        if (gameMap_->isWalkable(x + 1, y)) {
+            role_->moveRole(x + 1, y);
+        }
+    }
 }

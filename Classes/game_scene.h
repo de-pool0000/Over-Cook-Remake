@@ -48,6 +48,7 @@ public:
 private:
     GameMap* gameMap_ = nullptr;
     Role* role_ = nullptr;
+    void onKeyPressed(cocos2d::EventKeyboard::KeyCode keyCode, cocos2d::Event* event);
 };
 
 #endif // __GAME_SCENE_H__

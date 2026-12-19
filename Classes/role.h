@@ -10,6 +10,7 @@ public:
     void setGridPosition(int x, int y);
     int getGridX() const;
     int getGridY() const;
+    void moveRole(int x, int y);
 private:
     int x_ = -1;
     int y_ = -1;
