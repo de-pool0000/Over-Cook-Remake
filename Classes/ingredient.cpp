@@ -31,3 +31,7 @@ void Ingredient::setIngredientColor(const IngredientType& type) {
     else if (type == IngredientType::Lettuce) { setColor(Color3B(60, 180, 75)); }
     else if (type == IngredientType::Bread) { setColor(Color3B(230, 190, 80)); }
 }
+
+void Ingredient::setStatus(IngredientStatus status) {
+    status_ = status;
+}
