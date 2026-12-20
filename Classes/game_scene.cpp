@@ -26,6 +26,7 @@
 #include "role.h"
 #include "ingredient.h"
 #include "station.h"
+#include "ingredient_crate.h"
 
 USING_NS_CC;
 
@@ -120,23 +121,23 @@ bool GameScene::init()
     listener->onKeyPressed = CC_CALLBACK_2(GameScene::onKeyPressed, this);
     _eventDispatcher->addEventListenerWithSceneGraphPriority(listener, this);
 
-    auto ingredient1 = Ingredient::create();
-    ingredient1->setType(IngredientType::Tomato);
-    ingredient1->setIngredientPosition(4, 2);
-    addChild(ingredient1);
-    ingredients_.push_back(ingredient1);
+    auto ingredientCrate1 = IngredientCrate::create();
+    ingredientCrate1->setIngredientCrateType(IngredientType::Tomato);
+    ingredientCrate1->setIngredientCratePosition(4, 2);
+    addChild(ingredientCrate1);
+    ingredientCrates_.push_back(ingredientCrate1);
 
-    auto ingredient2 = Ingredient::create();
-    ingredient2->setType(IngredientType::Lettuce);
-    ingredient2->setIngredientPosition(6, 4);
-    addChild(ingredient2);
-    ingredients_.push_back(ingredient2);
+    auto ingredientCrate2 = IngredientCrate::create();
+    ingredientCrate2->setIngredientCrateType(IngredientType::Lettuce);
+    ingredientCrate2->setIngredientCratePosition(6, 4);
+    addChild(ingredientCrate2);
+    ingredientCrates_.push_back(ingredientCrate2);
 
-    auto ingredient3 = Ingredient::create();
-    ingredient3->setType(IngredientType::Bread);
-    ingredient3->setIngredientPosition(8, 2);
-    addChild(ingredient3);
-    ingredients_.push_back(ingredient3);
+    auto ingredientCrate3 = IngredientCrate::create();
+    ingredientCrate3->setIngredientCrateType(IngredientType::Bread);
+    ingredientCrate3->setIngredientCratePosition(8, 2);
+    addChild(ingredientCrate3);
+    ingredientCrates_.push_back(ingredientCrate3);
 
     auto cutStation = Station::create();
     cutStation->setStationType(StationType::Cut);
@@ -210,43 +211,55 @@ void GameScene::handleKeyCodeE() {
     Ingredient* holdingIngredient = role_->getHoldingIngredient();
     Ingredient* floorIngredient = findIngredientAt(x, y, holdingIngredient);
     Station* station = findStationAt(x, y);
-    if (!station) {
-        if (role_->checkHolding()) {
-            if (!floorIngredient && !role_->checkHoldingIsDish()) {
-                role_->drop();
+    IngredientCrate* ingredientCrate = findIngredientCrateAt(x, y);
+    if (!ingredientCrate) {
+        if (!station) {
+            if (role_->checkHolding()) {
+                if (!floorIngredient && !role_->checkHoldingIsDish()) {
+                    role_->drop();
+                }
+            }
+            else {
+                if (floorIngredient) {
+                    role_->hold(floorIngredient);
+                }
             }
         }
         else {
-            if (floorIngredient) {
-                role_->hold(floorIngredient);
+            if (role_->checkHolding() && role_->checkHoldingIsIngredient()) {
+                if (station->checkAcceptIngredient(holdingIngredient)) {
+                    role_->drop();
+                    Ingredient* firstIngredient = station->getStationIngredient();
+                    Dish* dish = station->acceptIngredient(holdingIngredient);
+                    if (dish) {
+                        destroyIngredient(firstIngredient);
+                        destroyIngredient(holdingIngredient);
+                        dish->setItemPosition(station->getStationX(), station->getStationY());
+                        addChild(dish);
+                        dishes_.push_back(dish);
+                    }
+                }
+            }
+            else if (role_->checkHolding() && role_->checkHoldingIsDish()) {
+
+            }
+            else if (!role_->checkHolding() && station->checkRemoveIngredient()) {
+                role_->hold(station->getStationIngredient());
+                station->removeIngredient();
+            }
+            else if (!role_->checkHolding() && station->checkRemoveDish()) {
+                role_->hold(station->getStationDish());
+                station->removeDish();
             }
         }
     }
     else {
-        if (role_->checkHolding() && role_->checkHoldingIsIngredient()) {
-            if (station->checkAcceptIngredient(holdingIngredient)) {
-                role_->drop();
-                Ingredient* firstIngredient = station->getStationIngredient();
-                Dish* dish = station->acceptIngredient(holdingIngredient);
-                if (dish) {
-                    destroyIngredient(firstIngredient);
-                    destroyIngredient(holdingIngredient);
-                    dish->setItemPosition(station->getStationX(), station->getStationY());
-                    addChild(dish);
-                    dishes_.push_back(dish);    
-                }
-            }
-        }
-        else if (role_->checkHolding() && role_->checkHoldingIsDish()) {
-
-        }
-        else if (!role_->checkHolding() && station->checkRemoveIngredient()) {
-            role_->hold(station->getStationIngredient());
-            station->removeIngredient();
-        }
-        else if (!role_->checkHolding() && station->checkRemoveDish()) {
-            role_->hold(station->getStationDish());
-            station->removeDish();
+        if (!role_->checkHolding()) {
+            Ingredient* ingredient = ingredientCrate->createIngredient();
+            ingredient->setItemPosition(x, y);
+            addChild(ingredient);
+            ingredients_.push_back(ingredient);
+            role_->hold(ingredient);
         }
     }
 }
@@ -273,4 +286,14 @@ void GameScene::destroyIngredient(Ingredient* ingredient) {
     }
     ingredients_ = ingredients;
     ingredient->removeFromParent();
+}
+
+IngredientCrate* GameScene::findIngredientCrateAt(int x, int y) {
+    for (auto ingredientCrate : ingredientCrates_) {
+        if (ingredientCrate->getIngredientCrateX() == x
+            && ingredientCrate->getIngredientCrateY() == y) {
+            return ingredientCrate;
+        }
+    }
+    return nullptr;
 }

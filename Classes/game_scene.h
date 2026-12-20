@@ -45,6 +45,8 @@ class Station;
 
 class Dish;
 
+class IngredientCrate;
+
 class GameScene : public cocos2d::Scene
 {
 public:
@@ -57,6 +59,7 @@ public:
     void handleKeyCodeE();
     Station* findStationAt(int x, int y);
     void destroyIngredient(Ingredient* ingredient);
+    IngredientCrate* findIngredientCrateAt(int x, int y);
 private:
     GameMap* gameMap_ = nullptr;
     Role* role_ = nullptr;
@@ -65,6 +68,7 @@ private:
     //int ingredientsNum_ = 0;
     std::vector<Station*> stations_;
     std::vector<Dish*> dishes_;
+    std::vector<IngredientCrate*> ingredientCrates_;
 };
 
 #endif // __GAME_SCENE_H__
