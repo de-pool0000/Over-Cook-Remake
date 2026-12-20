@@ -1,0 +1,24 @@
+﻿#ifndef __DISH_H__
+#define __DISH_H__
+
+#include "cocos2d.h"
+#include "item.h"
+
+class Ingredient;
+
+enum class DishType { None, Salad, TomatoToast, LettuceToast };
+
+class Dish : public Item {
+public:
+    CREATE_FUNC(Dish);
+    bool init() override;
+    DishType getDishType() const { return type_; }
+    void setDishType(DishType type);
+    bool isIngredient() const override { return false; }
+    static DishType getDishTypeForIngredients(Ingredient* it1, Ingredient* it2);
+private:
+    DishType type_ = DishType::None;
+};
+
+#endif // !__DISH_H__
+

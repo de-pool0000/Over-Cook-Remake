@@ -71,6 +71,7 @@ list(APPEND GAME_SOURCE
      Classes/ingredient.cpp
      Classes/station.cpp
      Classes/item.cpp
+     Classes/dish.cpp
      )
 list(APPEND GAME_HEADER
      Classes/AppDelegate.h
@@ -80,6 +81,7 @@ list(APPEND GAME_HEADER
      Classes/ingredient.h
      Classes/station.h
      Classes/item.h
+     Classes/dish.h
      )
 
 if(ANDROID)
