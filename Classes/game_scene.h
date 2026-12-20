@@ -41,6 +41,8 @@ class Role;
 
 class Ingredient;
 
+class Station;
+
 class GameScene : public cocos2d::Scene
 {
 public:
@@ -50,12 +52,15 @@ public:
     CREATE_FUNC(GameScene);
 
     Ingredient* findIngredientAt(int x, int y, Ingredient* holdingIngredient);
+    void handleKeyCodeE();
+    Station* findStationAt(int x, int y);
 private:
     GameMap* gameMap_ = nullptr;
     Role* role_ = nullptr;
     void onKeyPressed(cocos2d::EventKeyboard::KeyCode keyCode, cocos2d::Event* event);
     std::vector<Ingredient*> ingredients_;
     //int ingredientsNum_ = 0;
+    std::vector<Station*> stations_;
 };
 
 #endif // __GAME_SCENE_H__

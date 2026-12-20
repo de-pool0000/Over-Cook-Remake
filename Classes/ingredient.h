@@ -17,7 +17,7 @@ public:
     IngredientType getIngredientType() const { return type_; }
     void setIngredientColor(const IngredientType& type);
     IngredientStatus getIngredientStatus() const { return status_; }
-    void setStatus(IngredientStatus status);
+    void setIngredientStatus(IngredientStatus status);
 
 private:
     int x_ = -1;

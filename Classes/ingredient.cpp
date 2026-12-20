@@ -32,6 +32,18 @@ void Ingredient::setIngredientColor(const IngredientType& type) {
     else if (type == IngredientType::Bread) { setColor(Color3B(230, 190, 80)); }
 }
 
-void Ingredient::setStatus(IngredientStatus status) {
+void Ingredient::setIngredientStatus(IngredientStatus status) {
     status_ = status;
+    if (status_ == IngredientStatus::Raw) {
+        setScale(0.5f);
+    }
+    else if (status_ == IngredientStatus::Chopped) {
+        setScale(0.4f);
+    }
+    else if (status_ == IngredientStatus::Cooked) {
+        setScale(0.3f);
+    }
+    else if (status_ == IngredientStatus::Burnt) {
+        setScale(0.2f);
+    }
 }

@@ -25,6 +25,7 @@
 #include "game_scene.h"
 #include "role.h"
 #include "ingredient.h"
+#include "station.h"
 
 USING_NS_CC;
 
@@ -137,6 +138,12 @@ bool GameScene::init()
     addChild(ingredient3);
     ingredients_.push_back(ingredient3);
 
+    auto station = Station::create();
+    station->setStationType(StationType::Cut);
+    station->setStationPosition(5, 5);
+    addChild(station);
+    stations_.push_back(station);
+
     return true;
 }
 
@@ -170,27 +177,56 @@ void GameScene::onKeyPressed(EventKeyboard::KeyCode keyCode, Event* event) {
         }
     }
     else if (keyCode == EventKeyboard::KeyCode::KEY_E) {
-        int x = role_->getGridX();
-        int y = role_->getGridY();
-        if (role_->checkHolding()) {
-            if (!findIngredientAt(x, y, role_->getHoldingIngredient())) {
-                role_->drop();
-            }
-            
-        }
-        else {
-            if (findIngredientAt(x, y, role_->getHoldingIngredient())) {
-                role_->hold(findIngredientAt(x, y, role_->getHoldingIngredient()));
-            }
-
-        }
+        handleKeyCodeE();
     }
 }
 
 Ingredient* GameScene::findIngredientAt(int x, int y, Ingredient* holdingIngredient) {
     for (auto ingredient : ingredients_) {
-        if (ingredient != holdingIngredient && x == ingredient->getIngredientX() && y == ingredient->getIngredientY())
+        if (ingredient != holdingIngredient
+            && x == ingredient->getIngredientX()
+            && y == ingredient->getIngredientY()) {
             return ingredient;
+        }
+    }
+    return nullptr;
+}
+
+void GameScene::handleKeyCodeE() {
+    int x = role_->getGridX();
+    int y = role_->getGridY();
+    Ingredient* holdingIngredient = role_->getHoldingIngredient();
+    Ingredient* floorIngredient = findIngredientAt(x, y, holdingIngredient);
+    Station* station = findStationAt(x, y);
+    if (role_->checkHolding()) {
+        if (!floorIngredient) {
+            if (station == nullptr) {
+                role_->drop();
+            }
+            else {
+                if (station->checkAcceptIngredient(holdingIngredient)) {
+                    role_->drop();
+                    station->acceptIngredient(holdingIngredient);
+                }
+            }
+        }
+    }
+    else {
+        if (floorIngredient) {
+            role_->hold(floorIngredient);
+            if (station != nullptr) {
+                station->removeIngredient();
+            }
+        }
+    }
+}
+
+Station* GameScene::findStationAt(int x, int y) {
+    for (auto station : stations_) {
+        if (station->getStationX() == x 
+            && station->getStationY() == y) {
+            return station;
+        }
     }
     return nullptr;
 }
