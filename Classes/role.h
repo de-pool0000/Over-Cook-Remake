@@ -3,6 +3,8 @@
 
 #include "cocos2d.h"
 
+class Item;
+
 class Ingredient;
 
 class Role : public cocos2d::Sprite {
@@ -12,15 +14,16 @@ public:
     void setGridPosition(int x, int y);
     int getGridX() const;
     int getGridY() const;
-    Ingredient* getHoldingIngredient() const { return holding_; }
+    Item* getHoldingItem() const { return holding_; }
+    Ingredient* getHoldingIngredient() const;
     void moveRole(int x, int y);
     bool checkHolding() { return holding_ != nullptr; }
     void drop();
-    void hold(Ingredient* ingredient);
+    void hold(Item* item);
 private:
     int x_ = -1;
     int y_ = -1;
-    Ingredient* holding_ = nullptr;
+    Item* holding_ = nullptr;
 };
 
 #endif

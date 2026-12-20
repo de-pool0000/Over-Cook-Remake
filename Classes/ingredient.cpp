@@ -21,9 +21,7 @@ void Ingredient::setType(IngredientType type) {
 }
 
 void Ingredient::setIngredientPosition(int x, int y) {
-    x_ = x;
-    y_ = y;
-    setPosition(Vec2((x_ + 0.5f) * CellWidth, (y_ + 0.5f) * CellHeight));
+    setItemPosition(x, y);
 }
 
 void Ingredient::setIngredientColor(const IngredientType& type) {

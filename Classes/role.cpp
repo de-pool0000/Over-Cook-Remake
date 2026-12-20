@@ -29,16 +29,32 @@ int Role::getGridY() const { return y_; }
 void Role::moveRole(int x, int y) {
     setGridPosition(x, y);
     if (holding_) {
-        holding_->setIngredientPosition(x, y);
+        holding_->setItemPosition(x, y);
     }
 }
 
 void Role::drop() {
+    if (holding_ == nullptr) {
+        return;
+    }
     holding_->setLocalZOrder(0);
     holding_ = nullptr;
 }
 
-void Role::hold(Ingredient* ingredient) {
-    holding_ = ingredient;
+void Role::hold(Item* item) {
+    if (item == nullptr) {
+        return;
+    }
+    holding_ = item;
     holding_->setLocalZOrder(2);
+}
+
+Ingredient* Role::getHoldingIngredient() const {
+    if (holding_ == nullptr) {
+        return nullptr;
+    }
+    if (holding_->isIngredient()) {
+        return static_cast<Ingredient*>(holding_);
+    }
+    return nullptr;
 }

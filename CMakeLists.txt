@@ -70,6 +70,7 @@ list(APPEND GAME_SOURCE
      Classes/role.cpp
      Classes/ingredient.cpp
      Classes/station.cpp
+     Classes/item.cpp
      )
 list(APPEND GAME_HEADER
      Classes/AppDelegate.h
@@ -78,6 +79,7 @@ list(APPEND GAME_HEADER
      Classes/role.h
      Classes/ingredient.h
      Classes/station.h
+     Classes/item.h
      )
 
 if(ANDROID)
