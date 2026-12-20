@@ -11,6 +11,7 @@ public:
     int getItemX() const { return x_; }
     int getItemY() const { return y_; }
     virtual bool isIngredient() const = 0;
+    virtual bool isDish() const = 0;
 private:
     int x_ = -1;
     int y_ = -1;

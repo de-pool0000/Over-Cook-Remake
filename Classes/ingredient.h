@@ -20,8 +20,8 @@ public:
     IngredientStatus getIngredientStatus() const { return status_; }
     void setIngredientStatus(IngredientStatus status);
     bool isIngredient() const override { return true; }
+    bool isDish() const override { return false; }
 private:
-    
     IngredientType type_ = IngredientType::None;
     cocos2d::Color3B color_ = cocos2d::Color3B(0, 0, 0);
     IngredientStatus status_ = IngredientStatus::Raw;

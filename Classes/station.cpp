@@ -30,6 +30,9 @@ void Station::setStationType(StationType type) {
     else if (type_ == StationType::Heat) {
         setColor(Color3B(190, 70, 40));
     }
+    else if (type_ == StationType::Plate) {
+        setColor(Color3B(230, 230, 230));
+    }
 }
 
 void Station::setStationIngredient(Ingredient* ingredient) {
@@ -37,7 +40,7 @@ void Station::setStationIngredient(Ingredient* ingredient) {
 }
 
 bool Station::checkAcceptIngredient(Ingredient* ingredient) {
-    if (ingredient == nullptr || ingredient_ != nullptr) {
+    if (ingredient == nullptr) {
         return false;
     }
     if (type_ == StationType::Cut) {
@@ -52,15 +55,17 @@ bool Station::checkAcceptIngredient(Ingredient* ingredient) {
     
 }
 
-void Station::acceptIngredient(Ingredient* ingredient) {
+Dish* Station::acceptIngredient(Ingredient* ingredient) {
     if (type_ == StationType::Cut) {
         cutAcceptIngredient(ingredient);
+        return nullptr;
     }
     else if (type_ == StationType::Heat) {
         heatAcceptIngredient(ingredient);
+        return nullptr;
     }
     else {
-        plateAcceptIngredient(ingredient);
+        return plateAcceptIngredient(ingredient);
     }
     
 }
@@ -79,6 +84,9 @@ void Station::removeIngredient() {
 }
 
 bool Station::checkCutAcceptIngredient(Ingredient* ingredient) {
+    if (ingredient_ != nullptr) {
+        return false;
+    }
     if (ingredient->getIngredientType() != IngredientType::Tomato
         && ingredient->getIngredientType() != IngredientType::Lettuce) {
         return false;
@@ -90,6 +98,9 @@ bool Station::checkCutAcceptIngredient(Ingredient* ingredient) {
 }
 
 bool Station::checkHeatAcceptIngredient(Ingredient* ingredient) {
+    if (ingredient_ != nullptr) {
+        return false;
+    }
     if ((ingredient->getIngredientType() == IngredientType::Tomato
         || ingredient->getIngredientType() == IngredientType::Lettuce)
         && ingredient->getIngredientStatus() == IngredientStatus::Chopped) {
@@ -103,6 +114,17 @@ bool Station::checkHeatAcceptIngredient(Ingredient* ingredient) {
 }
 
 bool Station::checkPlateAcceptIngredient(Ingredient* ingredient) {
+    if (dish_ != nullptr) {
+        return false;
+    }
+    if (ingredient_ == nullptr) {
+        return true;
+    }
+    else {
+        if (Dish::getDishTypeForIngredients(ingredient_, ingredient) != DishType::None) {
+            return true;
+        }
+    }
     return false;
 }
 
@@ -117,8 +139,18 @@ void Station::heatAcceptIngredient(Ingredient* ingredient) {
     scheduleUpdate();
 }
 
-void Station::plateAcceptIngredient(Ingredient* ingredient) {
-
+Dish* Station::plateAcceptIngredient(Ingredient* ingredient) {
+    if (ingredient_ == nullptr) {
+        ingredient_ = ingredient;
+        return nullptr;
+    }
+    else {
+        auto dish = Dish::create();
+        dish_ = dish;
+        dish_->setDishType(Dish::getDishTypeForIngredients(ingredient_, ingredient));
+        ingredient_ = nullptr;
+        return dish_;
+    }
 }
 
 void Station::update(float timeBetweenFps) {
@@ -144,7 +176,7 @@ void Station::heatRemoveIngredient() {
 }
 
 void Station::plateRemoveIngredient() {
-
+    ingredient_ = nullptr;
 }
 
 bool Station::checkRemoveIngredient() const {
@@ -152,4 +184,15 @@ bool Station::checkRemoveIngredient() const {
         return true;
     }
     return false;
+}
+
+bool Station::checkRemoveDish() const {
+    if (dish_ != nullptr) {
+        return true;
+    }
+    return false;
+}
+
+void Station::removeDish() {
+    dish_ = nullptr;
 }

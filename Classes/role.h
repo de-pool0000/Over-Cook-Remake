@@ -19,6 +19,7 @@ public:
     void moveRole(int x, int y);
     bool checkHolding() { return holding_ != nullptr; }
     bool checkHoldingIsIngredient() const;
+    bool checkHoldingIsDish() const;
     void drop();
     void hold(Item* item);
 private:

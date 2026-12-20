@@ -3,6 +3,7 @@
 
 #include "cocos2d.h"
 #include "ingredient.h"
+#include "dish.h"
 
 enum class StationType { Cut, Heat, Plate };
 
@@ -18,7 +19,7 @@ public:
     void setStationType(StationType type);
     void setStationIngredient(Ingredient* ingredient);
     bool checkAcceptIngredient(Ingredient* ingredient);
-    void acceptIngredient(Ingredient* ingredient);
+    Dish* acceptIngredient(Ingredient* ingredient);
     bool checkRemoveIngredient() const;
     void removeIngredient();
     bool checkCutAcceptIngredient(Ingredient* ingredient);
@@ -26,17 +27,21 @@ public:
     bool checkPlateAcceptIngredient(Ingredient* ingredient);
     void cutAcceptIngredient(Ingredient* ingredient);
     void heatAcceptIngredient(Ingredient* ingredient);
-    void plateAcceptIngredient(Ingredient* ingredient);
+    Dish* plateAcceptIngredient(Ingredient* ingredient);
     void update(float timeBetweenFps) override;
     void cutRemoveIngredient();
     void heatRemoveIngredient();
     void plateRemoveIngredient();
+    Dish* getStationDish() const { return dish_; }
+    bool checkRemoveDish() const;
+    void removeDish();
 private:
     int x_ = -1;
     int y_ = -1;
     StationType type_ = StationType::Cut;
     Ingredient* ingredient_ = nullptr;
     float cookingTime_ = 0.0f;
+    Dish* dish_ = nullptr;
 };
 
 #endif

@@ -150,6 +150,12 @@ bool GameScene::init()
     addChild(heatStation);
     stations_.push_back(heatStation);
 
+    auto plateStation = Station::create();
+    plateStation->setStationType(StationType::Plate);
+    plateStation->setStationPosition(7, 3);
+    addChild(plateStation);
+    stations_.push_back(plateStation);
+
     return true;
 }
 
@@ -206,7 +212,7 @@ void GameScene::handleKeyCodeE() {
     Station* station = findStationAt(x, y);
     if (!station) {
         if (role_->checkHolding()) {
-            if (!floorIngredient) {
+            if (!floorIngredient && !role_->checkHoldingIsDish()) {
                 role_->drop();
             }
         }
@@ -219,13 +225,28 @@ void GameScene::handleKeyCodeE() {
     else {
         if (role_->checkHolding() && role_->checkHoldingIsIngredient()) {
             if (station->checkAcceptIngredient(holdingIngredient)) {
-                station->acceptIngredient(holdingIngredient);
                 role_->drop();
+                Ingredient* firstIngredient = station->getStationIngredient();
+                Dish* dish = station->acceptIngredient(holdingIngredient);
+                if (dish) {
+                    destroyIngredient(firstIngredient);
+                    destroyIngredient(holdingIngredient);
+                    dish->setItemPosition(station->getStationX(), station->getStationY());
+                    addChild(dish);
+                    dishes_.push_back(dish);    
+                }
             }
+        }
+        else if (role_->checkHolding() && role_->checkHoldingIsDish()) {
+
         }
         else if (!role_->checkHolding() && station->checkRemoveIngredient()) {
             role_->hold(station->getStationIngredient());
             station->removeIngredient();
+        }
+        else if (!role_->checkHolding() && station->checkRemoveDish()) {
+            role_->hold(station->getStationDish());
+            station->removeDish();
         }
     }
 }
@@ -238,4 +259,18 @@ Station* GameScene::findStationAt(int x, int y) {
         }
     }
     return nullptr;
+}
+
+void GameScene::destroyIngredient(Ingredient* ingredient) {
+    if (ingredient == nullptr) {
+        return;
+    }
+    std::vector<Ingredient*> ingredients;
+    for (auto it : ingredients_) {
+        if (it != ingredient) {
+            ingredients.push_back(it);
+        }
+    }
+    ingredients_ = ingredients;
+    ingredient->removeFromParent();
 }

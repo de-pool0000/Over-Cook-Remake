@@ -65,3 +65,10 @@ bool Role::checkHoldingIsIngredient() const {
     }
     return holding_->isIngredient();
 }
+
+bool Role::checkHoldingIsDish() const {
+    if (holding_ == nullptr) {
+        return false;
+    }
+    return holding_->isDish();
+}
