@@ -20,6 +20,7 @@ private:
     int y_ = -1;
     IngredientType type_ = IngredientType::None;
     cocos2d::Color3B color_ = cocos2d::Color3B(0, 0, 0);
+
 };
 
 #endif

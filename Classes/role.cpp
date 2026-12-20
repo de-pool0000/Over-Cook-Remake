@@ -1,6 +1,7 @@
 ﻿#include "cocos2d.h"
 #include "role.h"
 #include "grid_config.h"
+#include "ingredient.h"
 
 USING_NS_CC;
 
@@ -27,4 +28,17 @@ int Role::getGridY() const { return y_; }
 
 void Role::moveRole(int x, int y) {
     setGridPosition(x, y);
+    if (holding_) {
+        holding_->setIngredientPosition(x, y);
+    }
+}
+
+void Role::drop() {
+    holding_->setLocalZOrder(0);
+    holding_ = nullptr;
+}
+
+void Role::hold(Ingredient* ingredient) {
+    holding_ = ingredient;
+    holding_->setLocalZOrder(2);
 }

@@ -33,7 +33,7 @@ const cocos2d::Color4F White = cocos2d::Color4F(1.0f, 1.0f, 1.0f, 1.0f);
 const cocos2d::Color4F Black = cocos2d::Color4F(0.0f, 0.0f, 0.0f, 1.0f);
 const cocos2d::Color4F Orange = cocos2d::Color4F(1.0f, 0.5f, 0.0f, 1.0f);
 
-enum class CellType {None, Floor, Wall};
+enum class CellType { None, Floor, Wall };
 
 class GameMap;
 
@@ -48,6 +48,8 @@ public:
     virtual bool init() override;
 
     CREATE_FUNC(GameScene);
+
+    Ingredient* findIngredientAt(int x, int y, Ingredient* holdingIngredient);
 private:
     GameMap* gameMap_ = nullptr;
     Role* role_ = nullptr;

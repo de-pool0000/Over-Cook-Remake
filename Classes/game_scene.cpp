@@ -87,7 +87,6 @@ public:
             auto cellDraw = gameMap_[x][y].cellDraw();
             addChild(cellDraw);
         }
-
     }
     bool isWalkable(const int& x, const int& y) const {
         if (x < 0 || y < 0 || x >= MapWidthCell || y >= MapHeightCell)
@@ -170,4 +169,28 @@ void GameScene::onKeyPressed(EventKeyboard::KeyCode keyCode, Event* event) {
             role_->moveRole(x + 1, y);
         }
     }
+    else if (keyCode == EventKeyboard::KeyCode::KEY_E) {
+        int x = role_->getGridX();
+        int y = role_->getGridY();
+        if (role_->checkHolding()) {
+            if (!findIngredientAt(x, y, role_->getHoldingIngredient())) {
+                role_->drop();
+            }
+            
+        }
+        else {
+            if (findIngredientAt(x, y, role_->getHoldingIngredient())) {
+                role_->hold(findIngredientAt(x, y, role_->getHoldingIngredient()));
+            }
+
+        }
+    }
+}
+
+Ingredient* GameScene::findIngredientAt(int x, int y, Ingredient* holdingIngredient) {
+    for (auto ingredient : ingredients_) {
+        if (ingredient != holdingIngredient && x == ingredient->getIngredientX() && y == ingredient->getIngredientY())
+            return ingredient;
+    }
+    return nullptr;
 }
