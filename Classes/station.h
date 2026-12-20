@@ -20,11 +20,22 @@ public:
     bool checkAcceptIngredient(Ingredient* ingredient);
     void acceptIngredient(Ingredient* ingredient);
     void removeIngredient();
+    bool checkCutAcceptIngredient(Ingredient* ingredient);
+    bool checkHeatAcceptIngredient(Ingredient* ingredient);
+    bool checkPlateAcceptIngredient(Ingredient* ingredient);
+    void cutAcceptIngredient(Ingredient* ingredient);
+    void heatAcceptIngredient(Ingredient* ingredient);
+    void plateAcceptIngredient(Ingredient* ingredient);
+    void update(float timeBetweenFps) override;
+    void cutRemoveIngredient();
+    void heatRemoveIngredient();
+    void plateRemoveIngredient();
 private:
     int x_ = -1;
     int y_ = -1;
     StationType type_ = StationType::Cut;
     Ingredient* ingredient_ = nullptr;
+    float cookingTime_ = 0.0f;
 };
 
 #endif

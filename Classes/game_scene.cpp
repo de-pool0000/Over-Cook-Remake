@@ -138,11 +138,17 @@ bool GameScene::init()
     addChild(ingredient3);
     ingredients_.push_back(ingredient3);
 
-    auto station = Station::create();
-    station->setStationType(StationType::Cut);
-    station->setStationPosition(5, 5);
-    addChild(station);
-    stations_.push_back(station);
+    auto cutStation = Station::create();
+    cutStation->setStationType(StationType::Cut);
+    cutStation->setStationPosition(5, 5);
+    addChild(cutStation);
+    stations_.push_back(cutStation);
+
+    auto heatStation = Station::create();
+    heatStation->setStationType(StationType::Heat);
+    heatStation->setStationPosition(8, 5);
+    addChild(heatStation);
+    stations_.push_back(heatStation);
 
     return true;
 }
