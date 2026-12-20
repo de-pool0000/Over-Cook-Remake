@@ -19,6 +19,7 @@ public:
     void setStationIngredient(Ingredient* ingredient);
     bool checkAcceptIngredient(Ingredient* ingredient);
     void acceptIngredient(Ingredient* ingredient);
+    bool checkRemoveIngredient() const;
     void removeIngredient();
     bool checkCutAcceptIngredient(Ingredient* ingredient);
     bool checkHeatAcceptIngredient(Ingredient* ingredient);

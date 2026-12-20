@@ -204,25 +204,28 @@ void GameScene::handleKeyCodeE() {
     Ingredient* holdingIngredient = role_->getHoldingIngredient();
     Ingredient* floorIngredient = findIngredientAt(x, y, holdingIngredient);
     Station* station = findStationAt(x, y);
-    if (role_->checkHolding()) {
-        if (!floorIngredient) {
-            if (station == nullptr) {
+    if (!station) {
+        if (role_->checkHolding()) {
+            if (!floorIngredient) {
                 role_->drop();
             }
-            else {
-                if (station->checkAcceptIngredient(holdingIngredient)) {
-                    role_->drop();
-                    station->acceptIngredient(holdingIngredient);
-                }
+        }
+        else {
+            if (floorIngredient) {
+                role_->hold(floorIngredient);
             }
         }
     }
     else {
-        if (floorIngredient) {
-            role_->hold(floorIngredient);
-            if (station != nullptr) {
-                station->removeIngredient();
+        if (role_->checkHolding() && role_->checkHoldingIsIngredient()) {
+            if (station->checkAcceptIngredient(holdingIngredient)) {
+                station->acceptIngredient(holdingIngredient);
+                role_->drop();
             }
+        }
+        else if (!role_->checkHolding() && station->checkRemoveIngredient()) {
+            role_->hold(station->getStationIngredient());
+            station->removeIngredient();
         }
     }
 }

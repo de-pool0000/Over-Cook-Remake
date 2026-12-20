@@ -18,6 +18,7 @@ public:
     Ingredient* getHoldingIngredient() const;
     void moveRole(int x, int y);
     bool checkHolding() { return holding_ != nullptr; }
+    bool checkHoldingIsIngredient() const;
     void drop();
     void hold(Item* item);
 private:

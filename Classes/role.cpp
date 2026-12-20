@@ -58,3 +58,10 @@ Ingredient* Role::getHoldingIngredient() const {
     }
     return nullptr;
 }
+
+bool Role::checkHoldingIsIngredient() const {
+    if (holding_ == nullptr) {
+        return false;
+    }
+    return holding_->isIngredient();
+}

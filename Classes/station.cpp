@@ -146,3 +146,10 @@ void Station::heatRemoveIngredient() {
 void Station::plateRemoveIngredient() {
 
 }
+
+bool Station::checkRemoveIngredient() const {
+    if (ingredient_ != nullptr) {
+        return true;
+    }
+    return false;
+}
