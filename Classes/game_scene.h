@@ -68,6 +68,10 @@ public:
     ServingWindow* findServingWindowAt(int x, int y);
     void destroyDish(Dish* dish);
     bool checkIngredientBurnt();
+
+    void togglePause();
+    void restartGame();
+    void endGame();
 private:
     GameMap* gameMap_ = nullptr;
     Role* role_ = nullptr;
@@ -83,6 +87,12 @@ private:
     cocos2d::Label* messageLabel_;
     float messageTimer_ = 0.0f;
     ServingWindow* servingWindow_;
+
+    float gameTimeLeft_ = 89.99999f;
+    bool paused_ = false;
+    bool gameOver_ = false;
+    cocos2d::Label* timeLabel_ = nullptr;
+    cocos2d::Label* stateLabel_ = nullptr;
 };
 
 #endif // __GAME_SCENE_H__

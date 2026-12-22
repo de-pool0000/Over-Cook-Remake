@@ -175,12 +175,33 @@ bool GameScene::init()
     addChild(servingWindow);
     servingWindow_ = servingWindow;
 
+    timeLabel_ = Label::createWithSystemFont("Time: 90s", "Arial", 22);
+    timeLabel_->setAnchorPoint(Vec2(0.5, 1));
+    timeLabel_->setPosition(400, 620);
+    stateLabel_ = Label::createWithSystemFont("", "Arial", 80);
+    stateLabel_->setAnchorPoint(Vec2(0.5, 1));
+    stateLabel_->setPosition(400, 310);
+    stateLabel_->_setLocalZOrder(20);
+    addChild(timeLabel_);
+    addChild(stateLabel_);
+
     scheduleUpdate();
     return true;
 }
 
 void GameScene::onKeyPressed(EventKeyboard::KeyCode keyCode, Event* event) {
-    if (keyCode == EventKeyboard::KeyCode::KEY_W) {
+    if (keyCode == EventKeyboard::KeyCode::KEY_R) {
+        restartGame();
+        return;
+    }
+    else if (keyCode == EventKeyboard::KeyCode::KEY_P) {
+        togglePause();
+        return;
+    }
+    if (paused_ || gameOver_) {
+        return;
+    }
+    else if (keyCode == EventKeyboard::KeyCode::KEY_W) {
         int x = role_->getGridX();
         int y = role_->getGridY();
         if (gameMap_->isWalkable(x, y + 1)) {
@@ -339,6 +360,15 @@ IngredientCrate* GameScene::findIngredientCrateAt(int x, int y) {
 }
 
 void GameScene::update(float timeBetweenFps) {
+    if (paused_ || gameOver_) {
+        return;
+    }
+    gameTimeLeft_ -= timeBetweenFps;
+    if (gameTimeLeft_ <= 0.0f) {
+        timeLabel_->setString("Time: 0s");
+        endGame();
+        return;
+    }
     int outDateOrderNum = orderManager_.update(timeBetweenFps);
     if (outDateOrderNum > 0) {
         showMessage("Order expired!");
@@ -359,6 +389,8 @@ void GameScene::update(float timeBetweenFps) {
     if (checkIngredientBurnt()) {
         showMessage("Something is burnt!");
     }
+    timeLabel_->setString(
+        "Time: " + std::to_string(static_cast<int>(gameTimeLeft_) + 1) + "s");
 }
 
 void GameScene::showMessage(const std::string& message) {
@@ -396,4 +428,34 @@ bool GameScene::checkIngredientBurnt() {
         }
     }
     return false;
+}
+
+void GameScene::togglePause() {
+    if (gameOver_) {
+        return;
+    }
+    paused_ = !paused_;
+    if (paused_) {
+        Director::getInstance()->pause();
+        stateLabel_->setString("PAUSED.\nPress P to resume.");
+        stateLabel_->setVisible(true);
+    }
+    else {
+        Director::getInstance()->resume();
+        stateLabel_->setVisible(false);
+    }
+}
+
+void GameScene::restartGame() {
+    Director::getInstance()->resume();
+    Director::getInstance()->replaceScene(GameScene::createScene());
+}
+
+void GameScene::endGame() {
+    gameOver_ = true;
+    Director::getInstance()->pause();
+    stateLabel_->setString("Time's up.\nScore: "
+        + std::to_string(orderManager_.getScoreSum()) + "\n"
+        + "Press R to restart.");
+    stateLabel_->setVisible(true);
 }
