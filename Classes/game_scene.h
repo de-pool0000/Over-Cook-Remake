@@ -55,9 +55,8 @@ class GameScene : public cocos2d::Scene
 public:
     static cocos2d::Scene* createScene();
     virtual bool init() override;
-
     CREATE_FUNC(GameScene);
-
+    void onKeyPressed(cocos2d::EventKeyboard::KeyCode keyCode, cocos2d::Event* event);
     Ingredient* findIngredientAt(int x, int y, Ingredient* holdingIngredient);
     void handleKeyCodeE();
     Station* findStationAt(int x, int y);
@@ -68,16 +67,14 @@ public:
     ServingWindow* findServingWindowAt(int x, int y);
     void destroyDish(Dish* dish);
     bool checkIngredientBurnt();
-
     void togglePause();
     void restartGame();
     void endGame();
+    static void setSelectedLevel(int level);
 private:
     GameMap* gameMap_ = nullptr;
     Role* role_ = nullptr;
-    void onKeyPressed(cocos2d::EventKeyboard::KeyCode keyCode, cocos2d::Event* event);
     std::vector<Ingredient*> ingredients_;
-    //int ingredientsNum_ = 0;
     std::vector<Station*> stations_;
     std::vector<Dish*> dishes_;
     std::vector<IngredientCrate*> ingredientCrates_;
@@ -87,12 +84,12 @@ private:
     cocos2d::Label* messageLabel_;
     float messageTimer_ = 0.0f;
     ServingWindow* servingWindow_;
-
     float gameTimeLeft_ = 89.99999f;
     bool paused_ = false;
     bool gameOver_ = false;
     cocos2d::Label* timeLabel_ = nullptr;
     cocos2d::Label* stateLabel_ = nullptr;
+    static int selectedLevel_;
 };
 
 #endif // __GAME_SCENE_H__

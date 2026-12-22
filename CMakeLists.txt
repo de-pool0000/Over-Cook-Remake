@@ -76,6 +76,8 @@ list(APPEND GAME_SOURCE
      Classes/order.cpp
      Classes/order_manager.cpp
      Classes/serving_window.cpp
+     Classes/menu_scene.cpp
+     Classes/level_data.cpp
      )
 list(APPEND GAME_HEADER
      Classes/AppDelegate.h
@@ -90,6 +92,8 @@ list(APPEND GAME_HEADER
      Classes/order.h
      Classes/order_manager.h
      Classes/serving_window.h
+     Classes/menu_scene.h
+     Classes/level_data.h
      )
 
 if(ANDROID)

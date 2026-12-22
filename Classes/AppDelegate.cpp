@@ -1,4 +1,4 @@
-/****************************************************************************
+﻿/****************************************************************************
  Copyright (c) 2017-2018 Xiamen Yaji Software Co., Ltd.
  
  http://www.cocos2d-x.org
@@ -23,7 +23,7 @@
  ****************************************************************************/
 
 #include "AppDelegate.h"
-#include "game_scene.h"
+#include "menu_scene.h"
 
 USING_NS_CC;
 
@@ -38,7 +38,7 @@ bool AppDelegate::applicationDidFinishLaunching()
         director->setOpenGLView(glview);
     }
 
-    director->runWithScene(GameScene::createScene());
+    director->runWithScene(MenuScene::createScene());
     return true;
 }
 

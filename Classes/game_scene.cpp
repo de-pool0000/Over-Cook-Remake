@@ -27,8 +27,12 @@
 #include "ingredient.h"
 #include "station.h"
 #include "ingredient_crate.h"
+#include "level_data.h"
+#include "menu_scene.h"
 
 USING_NS_CC;
+
+int GameScene::selectedLevel_ = 1;
 
 Scene* GameScene::createScene()
 {
@@ -107,12 +111,14 @@ bool GameScene::init()
         return false;
     }
 
+    LevelData levelData = getLevelData(selectedLevel_);
+
     auto gameMap = GameMap::create();
     addChild(gameMap);
     gameMap_ = gameMap;
 
     auto role = Role::create();
-    role->setGridPosition(2, 2);
+    role->setGridPosition(levelData.roleX, levelData.roleY);
     role->setLocalZOrder(1);
     addChild(role);
     role_ = role;
@@ -122,38 +128,38 @@ bool GameScene::init()
     _eventDispatcher->addEventListenerWithSceneGraphPriority(listener, this);
 
     auto ingredientCrate1 = IngredientCrate::create();
-    ingredientCrate1->setIngredientCrateType(IngredientType::Tomato);
-    ingredientCrate1->setIngredientCratePosition(4, 2);
+    ingredientCrate1->setIngredientCrateType(levelData.crateData[0].type);
+    ingredientCrate1->setIngredientCratePosition(levelData.crateData[0].x, levelData.crateData[0].y);
     addChild(ingredientCrate1);
     ingredientCrates_.push_back(ingredientCrate1);
 
     auto ingredientCrate2 = IngredientCrate::create();
-    ingredientCrate2->setIngredientCrateType(IngredientType::Lettuce);
-    ingredientCrate2->setIngredientCratePosition(6, 4);
+    ingredientCrate2->setIngredientCrateType(levelData.crateData[1].type);
+    ingredientCrate2->setIngredientCratePosition(levelData.crateData[1].x, levelData.crateData[1].y);
     addChild(ingredientCrate2);
     ingredientCrates_.push_back(ingredientCrate2);
 
     auto ingredientCrate3 = IngredientCrate::create();
-    ingredientCrate3->setIngredientCrateType(IngredientType::Bread);
-    ingredientCrate3->setIngredientCratePosition(8, 2);
+    ingredientCrate3->setIngredientCrateType(levelData.crateData[2].type);
+    ingredientCrate3->setIngredientCratePosition(levelData.crateData[2].x, levelData.crateData[2].y);
     addChild(ingredientCrate3);
     ingredientCrates_.push_back(ingredientCrate3);
 
     auto cutStation = Station::create();
-    cutStation->setStationType(StationType::Cut);
-    cutStation->setStationPosition(5, 5);
+    cutStation->setStationType(levelData.stationData[0].type);
+    cutStation->setStationPosition(levelData.stationData[0].x, levelData.stationData[0].y);
     addChild(cutStation);
     stations_.push_back(cutStation);
 
     auto heatStation = Station::create();
-    heatStation->setStationType(StationType::Heat);
-    heatStation->setStationPosition(8, 5);
+    heatStation->setStationType(levelData.stationData[1].type);
+    heatStation->setStationPosition(levelData.stationData[1].x, levelData.stationData[1].y);
     addChild(heatStation);
     stations_.push_back(heatStation);
 
     auto plateStation = Station::create();
-    plateStation->setStationType(StationType::Plate);
-    plateStation->setStationPosition(7, 3);
+    plateStation->setStationType(levelData.stationData[2].type);
+    plateStation->setStationPosition(levelData.stationData[2].x, levelData.stationData[2].y);
     addChild(plateStation);
     stations_.push_back(plateStation);
 
@@ -171,9 +177,11 @@ bool GameScene::init()
     addChild(messageLabel_, 10);
 
     auto servingWindow = ServingWindow::create();
-    servingWindow->setServingWindowPosition(10, 3);
+    servingWindow->setServingWindowPosition(levelData.servingX, levelData.servingY);
     addChild(servingWindow);
     servingWindow_ = servingWindow;
+
+    gameTimeLeft_ = levelData.timeLimit;
 
     timeLabel_ = Label::createWithSystemFont("Time: 90s", "Arial", 22);
     timeLabel_->setAnchorPoint(Vec2(0.5, 1));
@@ -190,7 +198,12 @@ bool GameScene::init()
 }
 
 void GameScene::onKeyPressed(EventKeyboard::KeyCode keyCode, Event* event) {
-    if (keyCode == EventKeyboard::KeyCode::KEY_R) {
+    if (keyCode == EventKeyboard::KeyCode::KEY_M) {
+        Director::getInstance()->resume();
+        Director::getInstance()->replaceScene(MenuScene::createScene());
+        return;
+    }
+    else if (keyCode == EventKeyboard::KeyCode::KEY_R) {
         restartGame();
         return;
     }
@@ -198,7 +211,7 @@ void GameScene::onKeyPressed(EventKeyboard::KeyCode keyCode, Event* event) {
         togglePause();
         return;
     }
-    if (paused_ || gameOver_) {
+    else if (paused_ || gameOver_) {
         return;
     }
     else if (keyCode == EventKeyboard::KeyCode::KEY_W) {
@@ -437,7 +450,7 @@ void GameScene::togglePause() {
     paused_ = !paused_;
     if (paused_) {
         Director::getInstance()->pause();
-        stateLabel_->setString("PAUSED.\nPress P to resume.");
+        stateLabel_->setString("PAUSED.\nPress P to resume.\nPress M to back to menu.");
         stateLabel_->setVisible(true);
     }
     else {
@@ -456,6 +469,10 @@ void GameScene::endGame() {
     Director::getInstance()->pause();
     stateLabel_->setString("Time's up.\nScore: "
         + std::to_string(orderManager_.getScoreSum()) + "\n"
-        + "Press R to restart.");
+        + "Press R to restart.\nPress M to back to menu.");
     stateLabel_->setVisible(true);
+}
+
+void GameScene::setSelectedLevel(int level) {
+    selectedLevel_ = level;
 }
