@@ -170,6 +170,11 @@ bool GameScene::init()
     addChild(ordersLabel_, 10);
     addChild(messageLabel_, 10);
 
+    auto servingWindow = ServingWindow::create();
+    servingWindow->setServingWindowPosition(10, 3);
+    addChild(servingWindow);
+    servingWindow_ = servingWindow;
+
     scheduleUpdate();
     return true;
 }
@@ -226,54 +231,75 @@ void GameScene::handleKeyCodeE() {
     Ingredient* floorIngredient = findIngredientAt(x, y, holdingIngredient);
     Station* station = findStationAt(x, y);
     IngredientCrate* ingredientCrate = findIngredientCrateAt(x, y);
-    if (!ingredientCrate) {
-        if (!station) {
-            if (role_->checkHolding()) {
-                if (!floorIngredient && !role_->checkHoldingIsDish()) {
-                    role_->drop();
+    ServingWindow* servingWindow = findServingWindowAt(x, y);
+    if (!servingWindow) {
+        if (!ingredientCrate) {
+            if (!station) {
+                if (role_->checkHolding()) {
+                    if (!floorIngredient && !role_->checkHoldingIsDish()) {
+                        role_->drop();
+                    }
+                }
+                else {
+                    if (floorIngredient) {
+                        role_->hold(floorIngredient);
+                    }
                 }
             }
             else {
-                if (floorIngredient) {
-                    role_->hold(floorIngredient);
+                if (role_->checkHolding() && role_->checkHoldingIsIngredient()) {
+                    if (station->checkAcceptIngredient(holdingIngredient)) {
+                        role_->drop();
+                        Ingredient* firstIngredient = station->getStationIngredient();
+                        Dish* dish = station->acceptIngredient(holdingIngredient);
+                        if (dish) {
+                            destroyIngredient(firstIngredient);
+                            destroyIngredient(holdingIngredient);
+                            dish->setItemPosition(station->getStationX(), station->getStationY());
+                            addChild(dish);
+                            dishes_.push_back(dish);
+                        }
+                    }
+                }
+                else if (role_->checkHolding() && role_->checkHoldingIsDish()) {
+
+                }
+                else if (!role_->checkHolding() && station->checkRemoveIngredient()) {
+                    role_->hold(station->getStationIngredient());
+                    station->removeIngredient();
+                }
+                else if (!role_->checkHolding() && station->checkRemoveDish()) {
+                    role_->hold(station->getStationDish());
+                    station->removeDish();
                 }
             }
         }
         else {
-            if (role_->checkHolding() && role_->checkHoldingIsIngredient()) {
-                if (station->checkAcceptIngredient(holdingIngredient)) {
-                    role_->drop();
-                    Ingredient* firstIngredient = station->getStationIngredient();
-                    Dish* dish = station->acceptIngredient(holdingIngredient);
-                    if (dish) {
-                        destroyIngredient(firstIngredient);
-                        destroyIngredient(holdingIngredient);
-                        dish->setItemPosition(station->getStationX(), station->getStationY());
-                        addChild(dish);
-                        dishes_.push_back(dish);
-                    }
-                }
-            }
-            else if (role_->checkHolding() && role_->checkHoldingIsDish()) {
-
-            }
-            else if (!role_->checkHolding() && station->checkRemoveIngredient()) {
-                role_->hold(station->getStationIngredient());
-                station->removeIngredient();
-            }
-            else if (!role_->checkHolding() && station->checkRemoveDish()) {
-                role_->hold(station->getStationDish());
-                station->removeDish();
+            if (!role_->checkHolding()) {
+                Ingredient* ingredient = ingredientCrate->createIngredient();
+                ingredient->setItemPosition(x, y);
+                addChild(ingredient);
+                ingredients_.push_back(ingredient);
+                role_->hold(ingredient);
             }
         }
     }
     else {
-        if (!role_->checkHolding()) {
-            Ingredient* ingredient = ingredientCrate->createIngredient();
-            ingredient->setItemPosition(x, y);
-            addChild(ingredient);
-            ingredients_.push_back(ingredient);
-            role_->hold(ingredient);
+        if (role_->checkHolding() && !role_->checkHoldingIsDish()) {
+            showMessage("Only dishes can be served!");
+        }
+        else if(role_->checkHolding() && role_->checkHoldingIsDish()) {
+            Dish* holdingDish = static_cast<Dish*>(role_->getHoldingItem());
+            DishType dishType = holdingDish->getDishType();
+            if (orderManager_.checkDishOrder(dishType)) {
+                role_->drop();
+                orderManager_.deliverDish(dishType);
+                destroyDish(holdingDish);
+                showMessage("Correct dish");
+            }
+            else {
+                showMessage("No order for this dish!");
+            }
         }
     }
 }
@@ -335,4 +361,27 @@ void GameScene::update(float timeBetweenFps) {
 void GameScene::showMessage(const std::string& message) {
     messageLabel_->setString(message);
     messageTimer_ = 2.0f;
+}
+
+ServingWindow* GameScene::findServingWindowAt(int x, int y) {
+    if (x == servingWindow_->getServingWindowX()
+        && y == servingWindow_->getServingWindowY()) {
+        return servingWindow_;
+    }
+    return nullptr;
+}
+
+void GameScene::destroyDish(Dish* dish) {
+    if (dish == nullptr) {
+        return;
+    }
+    for (auto ds = dishes_.begin(); ds != dishes_.end(); ) {
+        if (*ds == dish) {
+            ds = dishes_.erase(ds);
+        }
+        else {
+            ds++;
+        }
+    }
+    dish->removeFromParent();
 }

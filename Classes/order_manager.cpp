@@ -32,7 +32,7 @@ int OrderManager::update(float timeBetweenFps) {
     for (auto order = orders_.begin(); order != orders_.end(); ) {
         order->update(timeBetweenFps);
         if (order->getOrderTimeLeft() <= 0.0f) {
-            //addScoreSum(-ScoreForOneOrder);
+            
             order = orders_.erase(order);
             orderNum_--;
             outDateOrderNum++;
@@ -46,4 +46,27 @@ int OrderManager::update(float timeBetweenFps) {
 
 void OrderManager::addScoreSum(int addScore) {
     scoreSum_ += addScore;
+}
+
+bool OrderManager::checkDishOrder(DishType type) {
+    for (auto order : orders_) {
+        if (order.getOrderDishType() == type) {
+            return true;
+        }
+    }
+    return false;
+}
+
+void OrderManager::deliverDish(DishType type) {
+    for (auto order = orders_.begin(); order != orders_.end(); ) {
+        if (order->getOrderDishType() == type) {
+            order = orders_.erase(order);
+            orderNum_--;
+            addScoreSum(ScoreForOneOrder);
+            return;
+        }
+        else {
+            order++;
+        }
+    }
 }

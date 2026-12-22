@@ -30,6 +30,7 @@
 #include "cocos2d.h"
 #include "grid_config.h"
 #include "order_manager.h"
+#include "serving_window.h"
 
 const cocos2d::Color4F White = cocos2d::Color4F(1.0f, 1.0f, 1.0f, 1.0f);
 const cocos2d::Color4F Black = cocos2d::Color4F(0.0f, 0.0f, 0.0f, 1.0f);
@@ -64,6 +65,8 @@ public:
     IngredientCrate* findIngredientCrateAt(int x, int y);
     void update(float timeBetweenFps) override;
     void showMessage(const std::string& message);
+    ServingWindow* findServingWindowAt(int x, int y);
+    void destroyDish(Dish* dish);
 private:
     GameMap* gameMap_ = nullptr;
     Role* role_ = nullptr;
@@ -78,6 +81,7 @@ private:
     cocos2d::Label* ordersLabel_;
     cocos2d::Label* messageLabel_;
     float messageTimer_ = 0.0f;
+    ServingWindow* servingWindow_;
 };
 
 #endif // __GAME_SCENE_H__

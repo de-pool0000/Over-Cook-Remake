@@ -13,6 +13,8 @@ public:
     int update(float timeBetweenFps);
     void addScoreSum(int addScore);
     const std::vector<Order>& getOrders() const { return orders_; }
+    bool checkDishOrder(DishType type);
+    void deliverDish(DishType type);
 private:
     std::vector<Order> orders_;
     int orderNum_ = 0;
