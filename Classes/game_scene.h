@@ -67,6 +67,7 @@ public:
     void showMessage(const std::string& message);
     ServingWindow* findServingWindowAt(int x, int y);
     void destroyDish(Dish* dish);
+    bool checkIngredientBurnt();
 private:
     GameMap* gameMap_ = nullptr;
     Role* role_ = nullptr;

@@ -35,6 +35,7 @@ public:
     Dish* getStationDish() const { return dish_; }
     bool checkRemoveDish() const;
     void removeDish();
+    bool checkIngredientBurnt();
 private:
     int x_ = -1;
     int y_ = -1;
@@ -42,6 +43,7 @@ private:
     Ingredient* ingredient_ = nullptr;
     float cookingTime_ = 0.0f;
     Dish* dish_ = nullptr;
+    bool nowIngredientBurntOrNot = false;
 };
 
 #endif

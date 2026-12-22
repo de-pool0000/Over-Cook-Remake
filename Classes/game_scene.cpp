@@ -356,6 +356,9 @@ void GameScene::update(float timeBetweenFps) {
     if (messageTimer_ < 0.0f) {
         messageLabel_->setString("");
     }
+    if (checkIngredientBurnt()) {
+        showMessage("Something is burnt!");
+    }
 }
 
 void GameScene::showMessage(const std::string& message) {
@@ -384,4 +387,13 @@ void GameScene::destroyDish(Dish* dish) {
         }
     }
     dish->removeFromParent();
+}
+
+bool GameScene::checkIngredientBurnt() {
+    for (auto station : stations_) {
+        if (station->getStationType() == StationType::Heat) {
+            return station->checkIngredientBurnt();
+        }
+    }
+    return false;
 }

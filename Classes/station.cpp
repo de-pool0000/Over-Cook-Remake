@@ -196,3 +196,18 @@ bool Station::checkRemoveDish() const {
 void Station::removeDish() {
     dish_ = nullptr;
 }
+
+bool Station::checkIngredientBurnt() {
+    if (ingredient_ == nullptr) {
+        nowIngredientBurntOrNot = false;
+        return false;
+    }
+    if (nowIngredientBurntOrNot == true) {
+        return false;
+    }
+    if (ingredient_->getIngredientStatus() == IngredientStatus::Burnt) {
+        nowIngredientBurntOrNot = true;
+        return true;
+    }
+    return false;
+}
