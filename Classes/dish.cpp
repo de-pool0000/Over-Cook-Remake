@@ -75,3 +75,18 @@ DishType Dish::getDishTypeForIngredients(Ingredient* it1, Ingredient* it2) {
         return DishType::None;
     }
 }
+
+std::string Dish::getDishName(DishType type) {
+    if (type == DishType::Salad) {
+        return "Salad";
+    }
+    else if (type == DishType::TomatoToast) {
+        return "TomatoToast";
+    }
+    else if (type == DishType::LettuceToast) {
+        return "LettuceToast";
+    }
+    else {
+        return "None";
+    }
+}

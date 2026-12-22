@@ -26,8 +26,10 @@
 #define __GAME_SCENE_H__
 
 #include <vector>
+#include <string>
 #include "cocos2d.h"
 #include "grid_config.h"
+#include "order_manager.h"
 
 const cocos2d::Color4F White = cocos2d::Color4F(1.0f, 1.0f, 1.0f, 1.0f);
 const cocos2d::Color4F Black = cocos2d::Color4F(0.0f, 0.0f, 0.0f, 1.0f);
@@ -60,6 +62,8 @@ public:
     Station* findStationAt(int x, int y);
     void destroyIngredient(Ingredient* ingredient);
     IngredientCrate* findIngredientCrateAt(int x, int y);
+    void update(float timeBetweenFps) override;
+    void showMessage(const std::string& message);
 private:
     GameMap* gameMap_ = nullptr;
     Role* role_ = nullptr;
@@ -69,6 +73,11 @@ private:
     std::vector<Station*> stations_;
     std::vector<Dish*> dishes_;
     std::vector<IngredientCrate*> ingredientCrates_;
+    OrderManager orderManager_;
+    cocos2d::Label* scoreLabel_;
+    cocos2d::Label* ordersLabel_;
+    cocos2d::Label* messageLabel_;
+    float messageTimer_ = 0.0f;
 };
 
 #endif // __GAME_SCENE_H__

@@ -157,6 +157,20 @@ bool GameScene::init()
     addChild(plateStation);
     stations_.push_back(plateStation);
 
+    scoreLabel_ = Label::createWithSystemFont("Score: 0", "Arial", 22);
+    scoreLabel_->setAnchorPoint(Vec2(0, 1));
+    scoreLabel_->setPosition(780, 620);
+    ordersLabel_ = Label::createWithSystemFont("Orders: \nNone\n", "Arial", 22);
+    ordersLabel_->setAnchorPoint(Vec2(0, 1));
+    ordersLabel_->setPosition(780, 590);
+    messageLabel_ = Label::createWithSystemFont("", "Arial", 22);
+    messageLabel_->setAnchorPoint(Vec2(0, 1));
+    messageLabel_->setPosition(10, 620);
+    addChild(scoreLabel_, 10);
+    addChild(ordersLabel_, 10);
+    addChild(messageLabel_, 10);
+
+    scheduleUpdate();
     return true;
 }
 
@@ -296,4 +310,29 @@ IngredientCrate* GameScene::findIngredientCrateAt(int x, int y) {
         }
     }
     return nullptr;
+}
+
+void GameScene::update(float timeBetweenFps) {
+    int outDateOrderNum = orderManager_.update(timeBetweenFps);
+    if (outDateOrderNum > 0) {
+        showMessage("Order expired!");
+    }
+    scoreLabel_->setString("Score: " + std::to_string(orderManager_.getScoreSum()));
+    std::string ordersLabel = "Orders: \n";
+    for (auto order : orderManager_.getOrders()) {
+        ordersLabel += Dish::getDishName(order.getOrderDishType());
+        ordersLabel += " ";
+        ordersLabel += std::to_string(static_cast<int>(order.getOrderTimeLeft()) + 1);
+        ordersLabel += "s\n";
+    }
+    ordersLabel_->setString(ordersLabel);
+    messageTimer_ -= timeBetweenFps;
+    if (messageTimer_ < 0.0f) {
+        messageLabel_->setString("");
+    }
+}
+
+void GameScene::showMessage(const std::string& message) {
+    messageLabel_->setString(message);
+    messageTimer_ = 2.0f;
 }
