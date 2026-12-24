@@ -24,7 +24,7 @@ bool MenuScene::init() {
     levelLabel_->setAnchorPoint(Vec2(0, 1));
     levelLabel_->setPosition(100, 460);
     addChild(levelLabel_);
-    tipLabel_ = Label::createWithSystemFont("Use WASD to move\nUse E to interact\nUse P to pause\n"
+    tipLabel_ = Label::createWithSystemFont("Use WASD or Arrow Keys to move\nUse E to interact\nUse P to pause\n"
         "Use R to restart", "Arial", 40);
     tipLabel_->setAnchorPoint(Vec2(0, 1));
     tipLabel_->setPosition(100, 300);

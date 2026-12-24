@@ -214,28 +214,32 @@ void GameScene::onKeyPressed(EventKeyboard::KeyCode keyCode, Event* event) {
     else if (paused_ || gameOver_) {
         return;
     }
-    else if (keyCode == EventKeyboard::KeyCode::KEY_W) {
+    else if (keyCode == EventKeyboard::KeyCode::KEY_W
+        || keyCode == EventKeyboard::KeyCode::KEY_UP_ARROW) {
         int x = role_->getGridX();
         int y = role_->getGridY();
         if (gameMap_->isWalkable(x, y + 1)) {
             role_->moveRole(x, y + 1);
         }
     }
-    else if (keyCode == EventKeyboard::KeyCode::KEY_A) {
+    else if (keyCode == EventKeyboard::KeyCode::KEY_A
+        || keyCode == EventKeyboard::KeyCode::KEY_LEFT_ARROW) {
         int x = role_->getGridX();
         int y = role_->getGridY();
         if (gameMap_->isWalkable(x - 1, y)) {
             role_->moveRole(x - 1, y);
         }
     }
-    else if (keyCode == EventKeyboard::KeyCode::KEY_S) {
+    else if (keyCode == EventKeyboard::KeyCode::KEY_S
+        || keyCode == EventKeyboard::KeyCode::KEY_DOWN_ARROW) {
         int x = role_->getGridX();
         int y = role_->getGridY();
         if (gameMap_->isWalkable(x, y - 1)) {
             role_->moveRole(x, y - 1);
         }
     }
-    else if (keyCode == EventKeyboard::KeyCode::KEY_D) {
+    else if (keyCode == EventKeyboard::KeyCode::KEY_D
+        || keyCode == EventKeyboard::KeyCode::KEY_RIGHT_ARROW) {
         int x = role_->getGridX();
         int y = role_->getGridY();
         if (gameMap_->isWalkable(x + 1, y)) {
