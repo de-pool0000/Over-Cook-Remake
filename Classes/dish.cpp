@@ -90,3 +90,18 @@ std::string Dish::getDishName(DishType type) {
         return "None";
     }
 }
+
+std::string Dish::getDishIngredientsName(DishType type) {
+    if (type == DishType::Salad) {
+        return "Chopped Tomato\nand Chopped Lettuce";
+    }
+    else if (type == DishType::TomatoToast) {
+        return "Cooked Tomato\nand Raw Bread";
+    }
+    else if (type == DishType::LettuceToast) {
+        return "Cooked Lettuce\nand Raw Bread";
+    }
+    else {
+        return "None";
+    }
+}

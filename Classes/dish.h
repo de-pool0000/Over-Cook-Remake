@@ -19,6 +19,7 @@ public:
     bool isDish() const override { return true; }
     static DishType getDishTypeForIngredients(Ingredient* it1, Ingredient* it2);
     static std::string getDishName(DishType type);
+    static std::string getDishIngredientsName(DishType type);
 private:
     DishType type_ = DishType::None;
 };

@@ -132,44 +132,74 @@ bool GameScene::init()
     ingredientCrate1->setIngredientCratePosition(levelData.crateData[0].x, levelData.crateData[0].y);
     addChild(ingredientCrate1);
     ingredientCrates_.push_back(ingredientCrate1);
+    tomatoCrateLabel_ = Label::createWithSystemFont("Tomato\nCrate", "Arial", 22);
+    tomatoCrateLabel_->setAnchorPoint(Vec2(0.5f, 0.5f));
+    tomatoCrateLabel_->setPosition((levelData.crateData[0].x + 0.5f) * CellWidth,
+        (levelData.crateData[0].y + 0.5f) * CellHeight);
+    addChild(tomatoCrateLabel_);
 
     auto ingredientCrate2 = IngredientCrate::create();
     ingredientCrate2->setIngredientCrateType(levelData.crateData[1].type);
     ingredientCrate2->setIngredientCratePosition(levelData.crateData[1].x, levelData.crateData[1].y);
     addChild(ingredientCrate2);
     ingredientCrates_.push_back(ingredientCrate2);
+    lettuceCrateLabel_ = Label::createWithSystemFont("Lettuce\nCrate", "Arial", 22);
+    lettuceCrateLabel_->setAnchorPoint(Vec2(0.5f, 0.5f));
+    lettuceCrateLabel_->setPosition((levelData.crateData[1].x + 0.5f) * CellWidth,
+        (levelData.crateData[1].y + 0.5f) * CellHeight);
+    addChild(lettuceCrateLabel_);
 
     auto ingredientCrate3 = IngredientCrate::create();
     ingredientCrate3->setIngredientCrateType(levelData.crateData[2].type);
     ingredientCrate3->setIngredientCratePosition(levelData.crateData[2].x, levelData.crateData[2].y);
     addChild(ingredientCrate3);
     ingredientCrates_.push_back(ingredientCrate3);
+    breadCrateLabel_ = Label::createWithSystemFont("Bread\nCrate", "Arial", 22);
+    breadCrateLabel_->setAnchorPoint(Vec2(0.5f, 0.5f));
+    breadCrateLabel_->setPosition((levelData.crateData[2].x + 0.5f) * CellWidth,
+        (levelData.crateData[2].y + 0.5f) * CellHeight);
+    addChild(breadCrateLabel_);
 
     auto cutStation = Station::create();
     cutStation->setStationType(levelData.stationData[0].type);
     cutStation->setStationPosition(levelData.stationData[0].x, levelData.stationData[0].y);
     addChild(cutStation);
     stations_.push_back(cutStation);
+    cutStationLabel_ = Label::createWithSystemFont("Cut\nStation", "Arial", 22);
+    cutStationLabel_->setAnchorPoint(Vec2(0.5f, 0.5f));
+    cutStationLabel_->setPosition((levelData.stationData[0].x + 0.5f) * CellWidth,
+        (levelData.stationData[0].y + 0.5f) * CellHeight);
+    addChild(cutStationLabel_);
 
     auto heatStation = Station::create();
     heatStation->setStationType(levelData.stationData[1].type);
     heatStation->setStationPosition(levelData.stationData[1].x, levelData.stationData[1].y);
     addChild(heatStation);
     stations_.push_back(heatStation);
+    heatStationLabel_ = Label::createWithSystemFont("Heat\nStation", "Arial", 22);
+    heatStationLabel_->setAnchorPoint(Vec2(0.5f, 0.5f));
+    heatStationLabel_->setPosition((levelData.stationData[1].x + 0.5f) * CellWidth,
+        (levelData.stationData[1].y + 0.5f) * CellHeight);
+    addChild(heatStationLabel_);
 
     auto plateStation = Station::create();
     plateStation->setStationType(levelData.stationData[2].type);
     plateStation->setStationPosition(levelData.stationData[2].x, levelData.stationData[2].y);
     addChild(plateStation);
     stations_.push_back(plateStation);
+    plateStationLabel_ = Label::createWithSystemFont("Plate\nStation", "Arial", 22);
+    plateStationLabel_->setAnchorPoint(Vec2(0.5f, 0.5f));
+    plateStationLabel_->setPosition((levelData.stationData[2].x + 0.5f) * CellWidth,
+        (levelData.stationData[2].y + 0.5f) * CellHeight);
+    addChild(plateStationLabel_);
 
     scoreLabel_ = Label::createWithSystemFont("Score: 0", "Arial", 22);
     scoreLabel_->setAnchorPoint(Vec2(0, 1));
     scoreLabel_->setPosition(780, 620);
-    ordersLabel_ = Label::createWithSystemFont("Orders: \nNone\n", "Arial", 22);
+    ordersLabel_ = Label::createWithSystemFont("Orders: \nNone\n", "Arial", 18);
     ordersLabel_->setAnchorPoint(Vec2(0, 1));
     ordersLabel_->setPosition(780, 590);
-    messageLabel_ = Label::createWithSystemFont("", "Arial", 22);
+    messageLabel_ = Label::createWithSystemFont("", "Arial", 40);
     messageLabel_->setAnchorPoint(Vec2(0, 1));
     messageLabel_->setPosition(10, 620);
     addChild(scoreLabel_, 10);
@@ -180,6 +210,11 @@ bool GameScene::init()
     servingWindow->setServingWindowPosition(levelData.servingX, levelData.servingY);
     addChild(servingWindow);
     servingWindow_ = servingWindow;
+    servingWindowLabel_ = Label::createWithSystemFont("Serving\nWindow", "Arial", 22);
+    servingWindowLabel_->setAnchorPoint(Vec2(0.5f, 0.5f));
+    servingWindowLabel_->setPosition((levelData.servingX + 0.5f)* CellWidth,
+        (levelData.servingY + 0.5f)* CellHeight);
+    addChild(servingWindowLabel_);
 
     gameTimeLeft_ = levelData.timeLimit;
 
@@ -396,7 +431,9 @@ void GameScene::update(float timeBetweenFps) {
         ordersLabel += Dish::getDishName(order.getOrderDishType());
         ordersLabel += " ";
         ordersLabel += std::to_string(static_cast<int>(order.getOrderTimeLeft()) + 1);
-        ordersLabel += "s\n";
+        ordersLabel += "s\n(";
+        ordersLabel += Dish::getDishIngredientsName(order.getOrderDishType());
+        ordersLabel += ")\n\n\n";
     }
     ordersLabel_->setString(ordersLabel);
     messageTimer_ -= timeBetweenFps;
@@ -412,7 +449,7 @@ void GameScene::update(float timeBetweenFps) {
 
 void GameScene::showMessage(const std::string& message) {
     messageLabel_->setString(message);
-    messageTimer_ = 2.0f;
+    messageTimer_ = 3.0f;
 }
 
 ServingWindow* GameScene::findServingWindowAt(int x, int y) {
